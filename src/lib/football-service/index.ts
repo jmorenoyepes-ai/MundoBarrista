@@ -15,6 +15,7 @@ import {
   CACHE_TTL_LIVE,
   CACHE_TTL_STATIC,
   getCachedOrFetch,
+  getCachedOrFetchWithMeta,
 } from '@/lib/redis';
 import { IFootballDataService, MatchQueryOptions } from './types';
 import { MockFootballProvider } from './mock-provider';
@@ -22,38 +23,60 @@ import { ApiFootballProvider } from './api-football-provider';
 
 class FootballService implements IFootballDataService {
   private provider: IFootballDataService;
+  private apiProvider: ApiFootballProvider;
   private isMock: boolean;
 
   constructor() {
     this.isMock = process.env.USE_MOCK_DATA !== 'false';
+    this.apiProvider = new ApiFootballProvider();
 
     if (this.isMock) {
       this.provider = new MockFootballProvider();
       console.log('⚽ [FootballService] Modo activo: MOCK DATA (USE_MOCK_DATA=true)');
     } else {
-      this.provider = new ApiFootballProvider();
+      this.provider = this.apiProvider;
       console.log('🌐 [FootballService] Modo activo: API-FOOTBALL REAL con Caché Redis');
     }
   }
 
+  public getServiceInfo() {
+    return {
+      mode: this.isMock ? 'MOCK' : 'API_FOOTBALL',
+      useMockData: this.isMock,
+      apiFootballConfigured: this.apiProvider.isConfigured(),
+      leagueId: Number(process.env.API_FOOTBALL_LEAGUE_ID) || 239,
+    };
+  }
+
   /**
    * Obtiene partidos aplicando caché:
-   * - 120s si contiene partidos EN VIVO
-   * - 6 horas si todos los partidos están finalizados o programados
+   * - 120s si contiene partidos EN VIVO o no se especifica estado
+   * - 6 horas si se consultan partidos finalizados
    */
   async getMatches(options?: MatchQueryOptions): Promise<Match[]> {
     const key = `mb:matches:m${options?.matchday ?? 'all'}:s${options?.status ?? 'all'}:p${options?.phase ?? 'all'}`;
+    const ttl = options?.status === 'FINISHED' ? CACHE_TTL_STATIC : CACHE_TTL_LIVE;
 
-    return getCachedOrFetch(key, CACHE_TTL_LIVE, async () => {
-      const matches = await this.provider.getMatches(options);
-      return matches;
+    return getCachedOrFetch(key, ttl, async () => {
+      return this.provider.getMatches(options);
+    });
+  }
+
+  /**
+   * Versión con metadatos de caché para pruebas en vivo
+   */
+  async getMatchesWithMeta(options?: MatchQueryOptions) {
+    const key = `mb:matches:m${options?.matchday ?? 'all'}:s${options?.status ?? 'all'}:p${options?.phase ?? 'all'}`;
+    const ttl = options?.status === 'FINISHED' ? CACHE_TTL_STATIC : CACHE_TTL_LIVE;
+
+    return getCachedOrFetchWithMeta(key, ttl, async () => {
+      return this.provider.getMatches(options);
     });
   }
 
   /**
    * Obtiene el detalle de un partido:
    * - 120s de caché si está LIVE o HALFTIME
-   * - 6 horas (estático) si está FINISHED
    */
   async getMatchById(id: number): Promise<MatchDetail | null> {
     const key = `mb:match:${id}`;
@@ -70,6 +93,17 @@ class FootballService implements IFootballDataService {
     const key = `mb:standings:${season ?? 2026}:s${semester ?? 1}`;
 
     return getCachedOrFetch(key, CACHE_TTL_STATIC, async () => {
+      return this.provider.getStandings(season, semester);
+    });
+  }
+
+  /**
+   * Versión con metadatos de caché para pruebas en vivo
+   */
+  async getStandingsWithMeta(season?: number, semester?: number) {
+    const key = `mb:standings:${season ?? 2026}:s${semester ?? 1}`;
+
+    return getCachedOrFetchWithMeta(key, CACHE_TTL_STATIC, async () => {
       return this.provider.getStandings(season, semester);
     });
   }

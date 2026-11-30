@@ -7,7 +7,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Radio, Calendar, Trophy, BarChart2 } from 'lucide-react';
+import { Radio, Calendar, Trophy, BarChart2, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function Navbar() {
@@ -25,6 +25,12 @@ export function Navbar() {
       href: '/tablas',
       icon: BarChart2,
       active: pathname.startsWith('/tablas'),
+    },
+    {
+      name: 'Estado',
+      href: '/estado',
+      icon: Activity,
+      active: pathname.startsWith('/estado'),
     },
   ];
 
