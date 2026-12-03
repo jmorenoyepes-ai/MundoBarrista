@@ -158,30 +158,30 @@ export const MOCK_TEAMS: Team[] = [
   },
   {
     id: 11,
-    name: 'La Equidad',
-    shortName: 'EQU',
-    slug: 'la-equidad',
+    name: 'Internacional de Bogotá',
+    shortName: 'INT',
+    slug: 'internacional-de-bogota',
     city: 'Bogotá',
     stadium: 'Estadio Metropolitano de Techo',
     stadiumCapacity: 10000,
     altitude: 2640,
-    founded: 1982,
-    primaryColor: '#006633',
-    secondaryColor: '#FFFFFF',
+    founded: 2025,
+    primaryColor: '#1E3A8A',
+    secondaryColor: '#FACC15',
     logoUrl: 'https://media.api-sports.io/football/teams/1135.png',
   },
   {
     id: 12,
-    name: 'Envigado FC',
-    shortName: 'ENV',
-    slug: 'envigado',
-    city: 'Envigado',
-    stadium: 'Estadio Polideportivo Sur',
-    stadiumCapacity: 14000,
-    altitude: 1575,
-    founded: 1989,
-    primaryColor: '#FF6600',
-    secondaryColor: '#000000',
+    name: 'Llaneros FC',
+    shortName: 'LLA',
+    slug: 'llaneros',
+    city: 'Villavicencio',
+    stadium: 'Estadio Bello Horizonte Rey Pelé',
+    stadiumCapacity: 15000,
+    altitude: 467,
+    founded: 2012,
+    primaryColor: '#1F2937',
+    secondaryColor: '#F59E0B',
     logoUrl: 'https://media.api-sports.io/football/teams/1136.png',
   },
   {
@@ -270,16 +270,16 @@ export const MOCK_TEAMS: Team[] = [
   },
   {
     id: 19,
-    name: 'Patriotas Boyacá',
-    shortName: 'PAT',
-    slug: 'patriotas-boyaca',
-    city: 'Tunja',
-    stadium: 'Estadio La Independencia',
-    stadiumCapacity: 20000,
-    altitude: 2782,
-    founded: 2003,
-    primaryColor: '#C8102E',
-    secondaryColor: '#003DA5',
+    name: 'Cúcuta Deportivo',
+    shortName: 'CUC',
+    slug: 'cucuta-deportivo',
+    city: 'Cúcuta',
+    stadium: 'Estadio General Santander',
+    stadiumCapacity: 42000,
+    altitude: 320,
+    founded: 1924,
+    primaryColor: '#D90429',
+    secondaryColor: '#000000',
     logoUrl: 'https://media.api-sports.io/football/teams/1143.png',
   },
   {
@@ -421,7 +421,7 @@ export const MOCK_MATCHES_JORNADA_10: Match[] = [
     matchday: 10,
     dateTime: '2026-11-24T20:20:00-05:00',
     status: 'SCHEDULED',
-    homeTeam: TEAMS_BY_ID.get(11)!, // La Equidad
+    homeTeam: TEAMS_BY_ID.get(11)!, // Internacional de Bogotá
     awayTeam: TEAMS_BY_ID.get(20)!, // Fortaleza
     homeScore: 0,
     awayScore: 0,
@@ -456,7 +456,7 @@ export const MOCK_MATCHES_JORNADA_10: Match[] = [
     dateTime: '2026-11-25T18:15:00-05:00',
     status: 'SCHEDULED',
     homeTeam: TEAMS_BY_ID.get(15)!, // Boyacá Chicó
-    awayTeam: TEAMS_BY_ID.get(19)!, // Patriotas
+    awayTeam: TEAMS_BY_ID.get(19)!, // Cúcuta Deportivo
     homeScore: 0,
     awayScore: 0,
     stadium: 'Estadio La Independencia',
@@ -472,13 +472,13 @@ export const MOCK_MATCHES_JORNADA_10: Match[] = [
     matchday: 10,
     dateTime: '2026-11-25T20:30:00-05:00',
     status: 'SCHEDULED',
-    homeTeam: TEAMS_BY_ID.get(12)!, // Envigado
+    homeTeam: TEAMS_BY_ID.get(12)!, // Llaneros FC
     awayTeam: TEAMS_BY_ID.get(16)!, // Jaguares
     homeScore: 0,
     awayScore: 0,
-    stadium: 'Estadio Polideportivo Sur',
-    city: 'Envigado',
-    altitude: 1575,
+    stadium: 'Estadio Bello Horizonte Rey Pelé',
+    city: 'Villavicencio',
+    altitude: 467,
     tvChannel: 'Win Sports',
     referee: 'José Ortiz',
   },
@@ -921,7 +921,7 @@ export const MOCK_STANDINGS: StandingItem[] = [
   },
   {
     position: 11,
-    team: TEAMS_BY_ID.get(11)!, // La Equidad
+    team: TEAMS_BY_ID.get(11)!, // Internacional de Bogotá
     played: 9,
     won: 3,
     drawn: 4,
@@ -1005,7 +1005,7 @@ export const MOCK_STANDINGS: StandingItem[] = [
   },
   {
     position: 17,
-    team: TEAMS_BY_ID.get(12)!, // Envigado
+    team: TEAMS_BY_ID.get(12)!, // Llaneros FC
     played: 9,
     won: 2,
     drawn: 2,
@@ -1047,7 +1047,7 @@ export const MOCK_STANDINGS: StandingItem[] = [
   },
   {
     position: 20,
-    team: TEAMS_BY_ID.get(19)!, // Patriotas
+    team: TEAMS_BY_ID.get(19)!, // Cúcuta Deportivo
     played: 9,
     won: 0,
     drawn: 4,
@@ -1197,7 +1197,7 @@ export const MOCK_RECLASSIFICATION: ReclassificationItem[] = [
   },
   {
     position: 11,
-    team: TEAMS_BY_ID.get(11)!, // La Equidad
+    team: TEAMS_BY_ID.get(11)!, // Internacional de Bogotá
     played: 33,
     won: 11,
     drawn: 11,
@@ -1275,7 +1275,7 @@ export const MOCK_RECLASSIFICATION: ReclassificationItem[] = [
   },
   {
     position: 17,
-    team: TEAMS_BY_ID.get(12)!, // Envigado
+    team: TEAMS_BY_ID.get(12)!, // Llaneros FC
     played: 33,
     won: 7,
     drawn: 10,
@@ -1314,7 +1314,7 @@ export const MOCK_RECLASSIFICATION: ReclassificationItem[] = [
   },
   {
     position: 20,
-    team: TEAMS_BY_ID.get(19)!, // Patriotas
+    team: TEAMS_BY_ID.get(19)!, // Cúcuta Deportivo
     played: 33,
     won: 3,
     drawn: 12,
@@ -1450,7 +1450,7 @@ export const MOCK_RELEGATION: RelegationItem[] = [
   },
   {
     position: 10,
-    team: TEAMS_BY_ID.get(11)!, // La Equidad
+    team: TEAMS_BY_ID.get(11)!, // Internacional de Bogotá
     records: [
       { year: 2024, points: 78, played: 52 },
       { year: 2025, points: 74, played: 50 },
@@ -1515,7 +1515,7 @@ export const MOCK_RELEGATION: RelegationItem[] = [
   },
   {
     position: 15,
-    team: TEAMS_BY_ID.get(12)!, // Envigado
+    team: TEAMS_BY_ID.get(12)!, // Llaneros FC
     records: [
       { year: 2024, points: 68, played: 52 },
       { year: 2025, points: 65, played: 50 },
@@ -1580,7 +1580,7 @@ export const MOCK_RELEGATION: RelegationItem[] = [
   },
   {
     position: 20,
-    team: TEAMS_BY_ID.get(19)!, // Patriotas Boyacá
+    team: TEAMS_BY_ID.get(19)!, // Cúcuta Deportivo
     records: [
       { year: 2024, points: 58, played: 52 },
       { year: 2025, points: 55, played: 50 },
