@@ -30,11 +30,15 @@ export function StandingsTable({
   rows,
   zoneOf = (r) => (r.isQualificationZone ? 'qualify' : null),
   caption,
+  full = false,
 }: {
   rows: StandingItem[];
   zoneOf?: (r: StandingItem) => Zone;
   caption?: string;
+  /** Muestra G, E, P, GF y GC desde tableta en adelante */
+  full?: boolean;
 }) {
+  const extra = full ? 'hidden md:table-cell' : 'hidden';
   return (
     <div className="overflow-x-auto border-2 border-ink bg-surface">
       <table className="w-full border-collapse text-[15px]">
@@ -44,6 +48,11 @@ export function StandingsTable({
             <th className="w-9" scope="col">#</th>
             <th className="text-left" scope="col">Equipo</th>
             <th scope="col" title="Partidos jugados">PJ</th>
+            <th className={extra} scope="col" title="Ganados">G</th>
+            <th className={extra} scope="col" title="Empatados">E</th>
+            <th className={extra} scope="col" title="Perdidos">P</th>
+            <th className={extra} scope="col" title="Goles a favor">GF</th>
+            <th className={extra} scope="col" title="Goles en contra">GC</th>
             <th scope="col" title="Diferencia de gol">DG</th>
             <th scope="col" title="Puntos">Pts</th>
             <th className="hidden pr-3 sm:table-cell" scope="col">Racha</th>
@@ -83,6 +92,11 @@ export function StandingsTable({
                   </span>
                 </th>
                 <td>{r.played}</td>
+                <td className={extra}>{r.won}</td>
+                <td className={extra}>{r.drawn}</td>
+                <td className={extra}>{r.lost}</td>
+                <td className={extra}>{r.goalsFor}</td>
+                <td className={extra}>{r.goalsAgainst}</td>
                 <td>{r.goalDifference > 0 ? `+${r.goalDifference}` : r.goalDifference}</td>
                 <td className="font-display text-[18px] font-extrabold">{r.points}</td>
                 <td className="hidden pr-3 sm:table-cell">

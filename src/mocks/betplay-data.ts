@@ -3,6 +3,7 @@
 // Liga BetPlay Dimayor (Fútbol Colombiano)
 // ============================================
 
+import { remainingFixtures } from './fixtures';
 import {
   Team,
   Match,
@@ -558,6 +559,9 @@ export const ALL_MOCK_MATCHES: Match[] = [
     referee: 'Wilmar Roldán',
   },
 ];
+
+// Fechas restantes (11 a 19) generadas para poder simular hasta el final del todos contra todos.
+ALL_MOCK_MATCHES.push(...remainingFixtures(MOCK_TEAMS, ALL_MOCK_MATCHES, 11, '2026-11-28'));
 
 // ============================================
 // 3. Match Detail Completo: El Clásico del FPC

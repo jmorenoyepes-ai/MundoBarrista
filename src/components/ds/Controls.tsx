@@ -121,7 +121,7 @@ export function MatchdayChips({
 }) {
   return (
     <div
-      className="-mx-5 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] md:mx-0 md:px-0"
+      className="-mx-5 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
       role="radiogroup"
       aria-label="Fecha"
     >
