@@ -485,6 +485,11 @@ export class ApiFootballProvider implements IFootballDataService {
     return teams.find((t) => t.slug === slug) || this.fallbackProvider.getTeamBySlug(slug);
   }
 
+  async getSquad(teamId: number): Promise<LineupPlayer[] | null> {
+    // Pendiente: endpoint /players/squads de API-Football (se conecta en la fase de datos reales)
+    return this.fallbackProvider.getSquad(teamId);
+  }
+
   private mapStatistics(
     statistics: ApiFootballTeamStatistics[] | undefined,
     homeId: number,

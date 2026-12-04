@@ -5,6 +5,7 @@
 
 import {
   Match,
+  LineupPlayer,
   MatchDetail,
   MatchEvent,
   TeamStats,
@@ -88,6 +89,13 @@ export class MockFootballProvider implements IFootballDataService {
 
   async getTeamBySlug(slug: string): Promise<Team | null> {
     return TEAMS_BY_SLUG.get(slug) || null;
+  }
+
+  async getSquad(teamId: number): Promise<LineupPlayer[] | null> {
+    // Solo hay plantel de prueba para los equipos del partido estrella
+    const l = MOCK_MATCH_DETAIL_NACIONAL_MILLOS.lineups;
+    const side = l && [l.home, l.away].find((x) => x.teamId === teamId);
+    return side ? [...side.startingXI, ...side.substitutes] : null;
   }
 }
 

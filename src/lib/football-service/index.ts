@@ -4,6 +4,7 @@
 // ============================================
 
 import {
+  LineupPlayer,
   Match,
   MatchDetail,
   ReclassificationItem,
@@ -161,6 +162,13 @@ class FootballService implements IFootballDataService {
     return getCachedOrFetch(key, CACHE_TTL_STATIC, async () => {
       return this.provider.getTeamBySlug(slug);
     });
+  }
+
+  /**
+   * Plantel del equipo (Caché de 6 horas)
+   */
+  async getSquad(teamId: number): Promise<LineupPlayer[] | null> {
+    return getCachedOrFetch(`mb:squad:${teamId}`, CACHE_TTL_STATIC, async () => this.provider.getSquad(teamId));
   }
 }
 

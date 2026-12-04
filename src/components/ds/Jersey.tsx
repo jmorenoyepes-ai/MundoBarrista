@@ -97,16 +97,36 @@ export function MiniJersey({ team, number, className }: { team: Team; number: nu
   );
 }
 
-/** Camiseta del goleador: frente con escudo, espalda con apellido y número. */
-export function Jersey({ team, number, name, width }: { team: Team; number?: number; name: string; width?: number }) {
+/**
+ * Camiseta 3D.
+ * - pose "goal": la del goleador (sube, flota y gira para mostrar apellido y número).
+ * - pose "showcase": vitrina del club; se balancea mostrando el frente y, con el mouse encima, gira a la espalda.
+ */
+export function Jersey({
+  team,
+  number,
+  name,
+  width,
+  pose = 'goal',
+}: {
+  team: Team;
+  number?: number;
+  name: string;
+  width?: number;
+  pose?: 'goal' | 'showcase';
+}) {
   const uid = useId().replace(/:/g, '');
   const kit = kitOf(team);
   const crest = crestSrc(team);
-  const surname = name.trim().split(/\s+/).pop()!.toUpperCase();
+  const surname = pose === 'showcase' ? name.trim().toUpperCase() : name.trim().split(/\s+/).pop()!.toUpperCase();
   return (
-    <div className={s.stage} style={width ? ({ '--jersey-w': `${width}px` } as CSSProperties) : undefined}>
+    <div
+      className={pose === 'showcase' ? `${s.stage} ${s.showcase}` : s.stage}
+      style={width ? ({ '--jersey-w': `${width}px` } as CSSProperties) : undefined}
+    >
       <div className={s.rise}>
         <div className={s.float}>
+          <div className={s.spin}>
           <div className={s.turn}>
             <div className={s.face}>
               <Shirt kit={kit} uid={uid} side="front">
@@ -134,6 +154,7 @@ export function Jersey({ team, number, name, width }: { team: Team; number?: num
                 </g>
               </Shirt>
             </div>
+          </div>
           </div>
         </div>
         <div className={s.shadow} />

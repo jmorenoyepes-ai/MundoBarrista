@@ -95,3 +95,41 @@
     opacity: 0;
   }
 }
+
+/* ---------- Vitrina del club (página del equipo) ---------- */
+.spin {
+  transform-style: preserve-3d;
+  transition: transform 800ms var(--ease-in-out);
+}
+.showcase .float,
+.showcase .shadow {
+  animation-delay: 0ms;
+}
+.showcase .rise {
+  animation-delay: 0ms;
+}
+.showcase .turn {
+  animation: sway 7s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotateX(6deg) rotateY(-24deg);
+  }
+  to {
+    transform: rotateX(6deg) rotateY(24deg);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .spin {
+    transform: rotateY(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase .turn {
+    animation: none;
+    transform: rotateX(6deg) rotateY(-14deg);
+  }
+  .spin {
+    transition: none;
+  }
+}

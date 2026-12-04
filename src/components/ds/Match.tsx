@@ -121,7 +121,10 @@ export function Scoreboard({ match, link = true }: { match: Match; link?: boolea
 // --------------------------------------------
 // Fila compacta para la lista de la fecha
 // --------------------------------------------
-export function MatchRow({ match }: { match: Match }) {
+const shortDate = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', timeZone: 'America/Bogota' });
+
+/** `dated`: muestra el día (para listas que cruzan varias fechas, como la página de un club). */
+export function MatchRow({ match, dated = false }: { match: Match; dated?: boolean }) {
   const sw = matchSwatches(match.homeTeam, match.awayTeam);
   const live = isLive(match);
   const played = live || match.status === 'FINISHED';
@@ -147,7 +150,12 @@ export function MatchRow({ match }: { match: Match }) {
             {match.status === 'HALFTIME' ? 'ET' : `${match.minute}'`}
           </>
         ) : fin ? (
-          'Final'
+          dated ? <span className="grid leading-tight">Final<span className="font-semibold normal-case text-muted">{shortDate.format(new Date(match.dateTime)).replace('.', '').replace(' de ', ' ')}</span></span> : 'Final'
+        ) : dated ? (
+          <span className="grid leading-tight text-ink">
+            <span className="normal-case">{shortDate.format(new Date(match.dateTime)).replace('.', '').replace(' de ', ' ')}</span>
+            <span className="font-semibold text-muted">{kickoff(match.dateTime)}</span>
+          </span>
         ) : (
           kickoff(match.dateTime)
         )}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { MOCK_TEAMS } from '@/mocks/betplay-data';
 import { teamSwatch } from '@/lib/club-colors';
 import { trapoPattern } from '@/lib/kits';
@@ -23,13 +24,18 @@ export default function EquiposPage() {
       </header>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {teams.map((t) => (
-          <li key={t.id} className="grid grid-rows-[auto_1fr] border border-line bg-surface">
+          <li key={t.id}>
+            <Link
+              href={`/equipos/${t.slug}`}
+              className="trapo-host grid h-full grid-rows-[auto_1fr] border border-line bg-surface transition-[transform,border-color] duration-150 ease-out active:scale-[0.98] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-ink"
+            >
             <Trapo
               swatch={teamSwatch(t)}
               pattern={trapoPattern(t)}
               band
               hang
               interactive
+              as="div"
               className="flex min-h-[132px] flex-col justify-end gap-2 px-4 pt-7"
             >
               <Crest team={t} size={40} className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]" />
@@ -49,6 +55,7 @@ export default function EquiposPage() {
                 <dd className="font-semibold">{fmt.format(t.altitude)} msnm</dd>
               </div>
             </dl>
+            </Link>
           </li>
         ))}
       </ul>

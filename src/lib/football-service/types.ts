@@ -3,7 +3,7 @@
 // Patrón Adaptador para Proveedores de Datos
 // ============================================
 
-import {
+import { LineupPlayer,
   Match,
   MatchDetail,
   MatchPhase,
@@ -61,4 +61,9 @@ export interface IFootballDataService {
    * Obtiene un equipo por su Slug (ej. "atletico-nacional")
    */
   getTeamBySlug(slug: string): Promise<Team | null>;
+
+  /**
+   * Plantel de un equipo (null si la fuente no lo tiene)
+   */
+  getSquad(teamId: number): Promise<LineupPlayer[] | null>;
 }
