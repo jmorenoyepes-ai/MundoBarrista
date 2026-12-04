@@ -23,17 +23,32 @@ function isLive(m: Match) {
   return m.status === 'LIVE' || m.status === 'HALFTIME';
 }
 
+function MaybeLink({ href, className, children }: { href?: string; className?: string; children: React.ReactNode }) {
+  return href ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+}
+
 // --------------------------------------------
 // Marcador destacado: dos trapos y el resultado en medio
 // --------------------------------------------
-export function Scoreboard({ match }: { match: Match }) {
+export function Scoreboard({ match, link = true }: { match: Match; link?: boolean }) {
   const sw = matchSwatches(match.homeTeam, match.awayTeam);
   const live = isLive(match);
   const played = live || match.status === 'FINISHED';
+  // En la ficha del partido no es enlace: se queda quieto y solo ondean los trapos.
   return (
-    <Link
-      href={`/partido/${match.id}`}
-      className="trapo-host group block border-2 border-ink bg-surface transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.99] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[0_6px_0_var(--ink)]"
+    <MaybeLink
+      href={link ? `/partido/${match.id}` : undefined}
+      className={cn(
+        'trapo-host group block border-2 border-ink bg-surface',
+        link &&
+          'transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.99] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[0_6px_0_var(--ink)]',
+      )}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.06em] text-muted">
         {live ? (
@@ -99,7 +114,7 @@ export function Scoreboard({ match }: { match: Match }) {
         <span>{fmtAlt.format(match.altitude)} msnm</span>
         {match.tvChannel && <span className="font-bold text-ink">{match.tvChannel}</span>}
       </div>
-    </Link>
+    </MaybeLink>
   );
 }
 

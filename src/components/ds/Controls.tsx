@@ -35,11 +35,14 @@ export function Tabs({
   value,
   onChange,
   label,
+  idBase,
 }: {
   tabs: { id: string; label: string }[];
   value: string;
   onChange: (id: string) => void;
   label: string;
+  /** Si se da, enlaza cada pestaña con su panel: `${idBase}-panel-${id}` */
+  idBase?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const [instant, setInstant] = useState(false);
@@ -76,6 +79,8 @@ export function Tabs({
           }}
           role="tab"
           type="button"
+          id={idBase ? `${idBase}-tab-${t.id}` : undefined}
+          aria-controls={idBase ? `${idBase}-panel-${t.id}` : undefined}
           aria-selected={i === index}
           tabIndex={i === index ? 0 : -1}
           onClick={() => {
@@ -83,7 +88,7 @@ export function Tabs({
             onChange(t.id);
           }}
           className={cn(
-            'min-h-12 px-2 font-display text-[17px] font-extrabold uppercase leading-none tracking-[0.02em] transition-colors duration-150',
+            'min-h-12 px-1 font-display text-[15px] font-extrabold sm:px-2 sm:text-[17px] uppercase leading-none tracking-[0.02em] transition-colors duration-150',
             i === index ? 'text-ink' : 'text-muted [@media(hover:hover)]:hover:text-ink',
           )}
         >

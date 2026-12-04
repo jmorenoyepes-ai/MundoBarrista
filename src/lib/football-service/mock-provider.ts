@@ -6,6 +6,8 @@
 import {
   Match,
   MatchDetail,
+  MatchEvent,
+  TeamStats,
   ReclassificationItem,
   RelegationItem,
   StandingItem,
@@ -58,67 +60,7 @@ export class MockFootballProvider implements IFootballDataService {
       return null;
     }
 
-    // Retorna estructura completa adaptada a los equipos del partido
-    return {
-      match: baseMatch,
-      events: [
-        {
-          id: 1,
-          matchId: baseMatch.id,
-          teamId: baseMatch.homeTeam.id,
-          minute: 24,
-          type: 'GOAL',
-          playerName: 'Goleador Local',
-          detail: 'Remate potente al primer palo',
-        },
-        {
-          id: 2,
-          matchId: baseMatch.id,
-          teamId: baseMatch.awayTeam.id,
-          minute: 68,
-          type: 'YELLOW_CARD',
-          playerName: 'Defensa Visitante',
-          detail: 'Falta táctica',
-        },
-      ],
-      stats: {
-        home: {
-          possession: 52.0,
-          totalShots: 11,
-          shotsOnTarget: 4,
-          corners: 4,
-          fouls: 12,
-          offsides: 1,
-          yellowCards: 2,
-          redCards: 0,
-          passes: 380,
-          passAccuracy: 81.0,
-        },
-        away: {
-          possession: 48.0,
-          totalShots: 8,
-          shotsOnTarget: 3,
-          corners: 3,
-          fouls: 15,
-          offsides: 2,
-          yellowCards: 1,
-          redCards: 0,
-          passes: 350,
-          passAccuracy: 79.0,
-        },
-      },
-      headToHead: {
-        summary: {
-          totalMatches: 20,
-          homeWins: 8,
-          awayWins: 6,
-          draws: 6,
-        },
-        recentMatches: [],
-        homeForm: ['W', 'D', 'W', 'L', 'W'],
-        awayForm: ['D', 'W', 'L', 'D', 'W'],
-      },
-    };
+    return syntheticDetail(baseMatch);
   }
 
   async getStandings(
@@ -147,4 +89,56 @@ export class MockFootballProvider implements IFootballDataService {
   async getTeamBySlug(slug: string): Promise<Team | null> {
     return TEAMS_BY_SLUG.get(slug) || null;
   }
+}
+
+// ----------------------------------------------------------
+// Detalle sintético coherente para partidos sin datos a mano:
+// los goles cuadran con el marcador, y un partido por jugar no
+// trae eventos ni estadísticas (solo el historial).
+// ----------------------------------------------------------
+const NAMES = ['Rodríguez', 'Mosquera', 'Valencia', 'Hurtado', 'Palacios', 'Moreno', 'Castillo', 'Quiñones', 'Rentería', 'Murillo', 'Cuesta', 'Ibargüen'];
+
+function syntheticDetail(match: Match): MatchDetail {
+  const played = match.status === 'LIVE' || match.status === 'HALFTIME' || match.status === 'FINISHED';
+  const now = match.status === 'FINISHED' ? 90 : match.minute ?? 45;
+  const seed = match.id;
+  const pick = (i: number) => NAMES[(seed * 7 + i * 5) % NAMES.length];
+  const events: MatchEvent[] = [];
+  if (played) {
+    const goals = [
+      ...Array.from({ length: match.homeScore }, () => match.homeTeam.id),
+      ...Array.from({ length: match.awayScore }, () => match.awayTeam.id),
+    ];
+    const step = now / (goals.length + 1);
+    goals.forEach((teamId, i) => {
+      events.push({
+        id: i + 1,
+        matchId: match.id,
+        teamId,
+        minute: Math.max(1, Math.round(step * (i + 1) - ((seed + i) % 5))),
+        type: 'GOAL',
+        playerName: pick(i),
+      });
+    });
+    if (now > 30) {
+      events.push({ id: 90, matchId: match.id, teamId: match.awayTeam.id, minute: Math.min(now - 2, 31 + (seed % 9)), type: 'YELLOW_CARD', playerName: pick(9) });
+    }
+    events.sort((x, y) => x.minute - y.minute);
+  }
+  const stat = (h: number): TeamStats => ({
+    possession: h, totalShots: Math.round(h / 5), shotsOnTarget: Math.round(h / 13), corners: Math.round(h / 12),
+    fouls: 12, offsides: 1, yellowCards: 1, redCards: 0, passes: Math.round(h * 7.5), passAccuracy: 78 + (h % 6),
+  });
+  const hp = 46 + (seed % 9);
+  return {
+    match,
+    events,
+    stats: played ? { home: stat(hp), away: stat(100 - hp) } : undefined,
+    headToHead: {
+      summary: { totalMatches: 20, homeWins: 8, awayWins: 6, draws: 6 },
+      recentMatches: [],
+      homeForm: ['W', 'D', 'W', 'L', 'W'],
+      awayForm: ['D', 'W', 'L', 'D', 'W'],
+    },
+  };
 }

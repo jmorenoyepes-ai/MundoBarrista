@@ -70,6 +70,33 @@ function Shirt({ kit, uid, side, children }: { kit: Kit; uid: string; side: 'fro
   );
 }
 
+/** Camiseta plana y pequeña con el número al frente (alineaciones en la cancha). */
+export function MiniJersey({ team, number, className }: { team: Team; number: number; className?: string }) {
+  const uid = useId().replace(/:/g, '');
+  const kit = kitOf(team);
+  return (
+    <span className={className}>
+      <Shirt kit={kit} uid={uid} side="back">
+        <text
+          x="100"
+          y="160"
+          fontSize="92"
+          textAnchor="middle"
+          fill={kit.number}
+          // Sobre rayas o cuadros el número lleva un borde grueso del color base, como los dorsales reales
+          stroke={kit.stripes || kit.checks ? kit.body : 'rgba(0,0,0,.45)'}
+          strokeWidth={kit.stripes || kit.checks ? 14 : 3}
+          strokeLinejoin="round"
+          paintOrder="stroke"
+          style={{ fontFamily: 'var(--font-display), Arial Narrow, sans-serif', fontWeight: 900 }}
+        >
+          {number}
+        </text>
+      </Shirt>
+    </span>
+  );
+}
+
 /** Camiseta del goleador: frente con escudo, espalda con apellido y número. */
 export function Jersey({ team, number, name, width }: { team: Team; number?: number; name: string; width?: number }) {
   const uid = useId().replace(/:/g, '');
