@@ -96,12 +96,15 @@ export function ReclassificationTable({ rows }: { rows: ReclassificationItem[] }
 
 /** Promedio del descenso: puntos de las últimas tres temporadas sobre partidos jugados. */
 export function RelegationTable({ rows }: { rows: RelegationItem[] }) {
+  // Se ordena por promedio y se muestra de abajo hacia arriba: primero los que están en zona de descenso
   const ranked = [...rows].sort((a, b) => b.average - a.average);
+  const shown = [...ranked].reverse();
+  const total = ranked.length;
   const years = ranked[0]?.records.map((r) => r.year) ?? [];
   return (
     <div className="grid gap-3">
       <p className="max-w-[640px] text-[15px] text-muted">
-        Puntos de las últimas tres temporadas divididos por los partidos jugados. Los dos peores promedios bajan a la B al final del año.
+        Puntos de las últimas tres temporadas divididos por los partidos jugados. Los dos peores promedios bajan a la B al final del año. La tabla va de los últimos hacia arriba.
       </p>
       <div className="overflow-x-auto border-2 border-ink bg-surface">
         <table className="w-full border-collapse text-[15px]">
@@ -119,13 +122,13 @@ export function RelegationTable({ rows }: { rows: RelegationItem[] }) {
             </tr>
           </thead>
           <tbody>
-            {ranked.map((r, i) => {
-              const zone = i >= ranked.length - 2;
+            {shown.map((r, i) => {
+              const zone = i < 2;
               return (
-                <tr key={r.team.id} className={cn(row, i === ranked.length - 3 && cut)}>
+                <tr key={r.team.id} className={cn(row, i === 1 && cut)}>
                   <td className="relative w-9 font-bold text-muted">
                     {zone && <i aria-hidden className="absolute inset-y-1 left-0 w-1 bg-loss" />}
-                    {i + 1}
+                    {total - i}
                   </td>
                   <TeamCell team={r.team} />
                   {years.map((y) => (

@@ -74,7 +74,7 @@ const avg = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 3, maximumFr
 export function MiniRelegation({ rows }: { rows: RelegationItem[] }) {
   // Se ordena por el promedio mismo (no por la posición que traiga la fuente) y los dos últimos son la zona.
   const ranked = [...rows].sort((a, b) => b.average - a.average).map((r, i, all) => ({ ...r, position: i + 1, isRelegationZone: i >= all.length - 2 }));
-  const bottom = ranked.slice(-4);
+  const bottom = ranked.slice(-4).reverse(); // el último arriba
   return (
     <Panel title="Descenso" href="/tablas?vista=descenso" cta="Promedio completo">
       <p className="px-4 pt-2 text-[13px] text-muted">Promedio de puntos por partido. Los dos últimos bajan.</p>
@@ -86,7 +86,7 @@ export function MiniRelegation({ rows }: { rows: RelegationItem[] }) {
             team={r.team}
             value={avg.format(r.average)}
             zone={r.isRelegationZone ? 'relegation' : null}
-            cut={!r.isRelegationZone && bottom[i + 1]?.isRelegationZone}
+            cut={r.isRelegationZone && !bottom[i + 1]?.isRelegationZone}
           />
         ))}
       </ol>

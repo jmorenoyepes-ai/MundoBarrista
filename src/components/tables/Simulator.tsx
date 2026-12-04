@@ -201,6 +201,7 @@ function ProjectedStandings({ rows }: { rows: ReturnType<typeof projectStandings
 
 function ProjectedRelegation({ rows }: { rows: ReturnType<typeof projectRelegation> }) {
   const cutAt = rows.length - RELEGATED;
+  const shown = [...rows].reverse(); // los últimos arriba, como en la tabla del descenso
   return (
     <div className="border-2 border-ink bg-surface">
       <div className="grid grid-cols-[28px_24px_minmax(0,1fr)_40px_64px] items-center gap-1.5 border-b border-line px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
@@ -211,7 +212,7 @@ function ProjectedRelegation({ rows }: { rows: ReturnType<typeof projectRelegati
         <span className="text-right">Prom.</span>
       </div>
       <ol aria-label="Promedio del descenso proyectado">
-        {rows.map((r) => {
+        {shown.map((r) => {
           const zone = r.position > cutAt;
           return (
             <motion.li
@@ -219,7 +220,7 @@ function ProjectedRelegation({ rows }: { rows: ReturnType<typeof projectRelegati
               {...rowMotion}
               className={cn(
                 'relative grid grid-cols-[28px_24px_minmax(0,1fr)_40px_64px] items-center gap-1.5 bg-surface px-3 py-2 text-[15px]',
-                r.position === cutAt ? 'border-b-2 border-b-ink' : 'border-b border-line last:border-b-0',
+                r.position === cutAt + 1 ? 'border-b-2 border-b-ink' : 'border-b border-line last:border-b-0',
               )}
             >
               {zone && <i aria-hidden className="absolute inset-y-1 left-0 w-1 bg-loss" />}

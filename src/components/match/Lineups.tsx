@@ -152,11 +152,12 @@ export function Lineups({ match, lineups, events }: { match: Match; lineups?: { 
   }
   const marks = marksFor(events);
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-stretch">
       <Pitch match={match} home={lineups.home} away={lineups.away} marks={marks} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-        <Bench team={match.homeTeam} lineup={lineups.home} marks={marks} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:content-between">
+        {/* Mismo orden que la cancha: el visitante juega arriba, el local abajo */}
         <Bench team={match.awayTeam} lineup={lineups.away} marks={marks} />
+        <Bench team={match.homeTeam} lineup={lineups.home} marks={marks} />
       </div>
     </div>
   );
