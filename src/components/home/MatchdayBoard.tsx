@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import type { Match, StandingItem } from '@/types/football';
 import { MatchdayChips } from '@/components/ds/Controls';
 import { MatchRow, Scoreboard } from '@/components/ds/Match';
+import { LeagueTag } from '@/components/ds/League';
 import { byDay, dayLabel, isLive, pickFeatured } from '@/lib/matchday';
 
 const PHASE: Record<string, string> = {
@@ -53,9 +54,7 @@ export function MatchdayBoard({
       <header className="grid gap-4">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-muted">
-              Liga BetPlay 2026-II · {PHASE[list[0]?.phase ?? ''] ?? 'Liga'}
-            </p>
+            <LeagueTag>Liga BetPlay 2026-II · {PHASE[list[0]?.phase ?? ''] ?? 'Liga'}</LeagueTag>
             <h1 className="font-display text-[clamp(52px,9vw,96px)] font-black uppercase leading-[0.85]">Fecha {day}</h1>
           </div>
           {liveTotal > 0 && (

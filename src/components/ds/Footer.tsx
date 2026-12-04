@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from './Brand';
+import { LeagueLogo } from './League';
 
 const COLS = [
   {
@@ -36,6 +37,7 @@ export function Footer() {
           <p className="max-w-[360px] text-[15px] leading-relaxed text-ink opacity-70">
             La Liga BetPlay en vivo: marcadores minuto a minuto, alineaciones, tablas y la pelea del descenso.
           </p>
+          <LeagueLogo height={56} className="w-fit" />
         </div>
         {COLS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="grid content-start gap-1">

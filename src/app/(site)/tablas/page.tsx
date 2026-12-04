@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { footballService } from '@/lib/football-service';
 import { pendingMatches } from '@/lib/simulator';
 import { StandingsTable } from '@/components/ds/Table';
+import { LeagueTag } from '@/components/ds/League';
 import { ReclassificationTable, RelegationTable } from '@/components/tables/OtherTables';
 import { Simulator } from '@/components/tables/Simulator';
 import { TablesTabs } from '@/components/tables/TablesTabs';
@@ -27,7 +28,7 @@ export default async function TablasPage({ searchParams }: { searchParams: { vis
   return (
     <main className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6 px-5 pb-12 pt-8 md:px-8">
       <header className="grid gap-1">
-        <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-muted">Liga BetPlay 2026-II</p>
+        <LeagueTag />
         <h1 className="font-display text-[clamp(52px,9vw,96px)] font-black uppercase leading-[0.85]">Tablas</h1>
       </header>
       <TablesTabs

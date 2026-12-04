@@ -44,10 +44,10 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-      className="grid h-11 w-11 place-items-center border-2 border-ink text-ink transition-transform duration-150 ease-out active:scale-[0.96] [@media(hover:hover)]:hover:bg-ink [@media(hover:hover)]:hover:text-paper"
+      className="grid h-11 w-11 place-items-center text-ink transition-[transform,opacity] duration-150 ease-out active:scale-[0.9] [@media(hover:hover)]:hover:opacity-70"
     >
       {/* Antes de hidratar mostramos un ícono neutro del mismo tamaño para no mover nada */}
-      {theme === null ? <span className="h-5 w-5" /> : dark ? <Sun size={20} strokeWidth={2.25} /> : <Moon size={20} strokeWidth={2.25} />}
+      {theme === null ? <span className="h-5 w-5" /> : dark ? <Sun size={22} strokeWidth={2.25} /> : <Moon size={22} strokeWidth={2.25} />}
     </button>
   );
 }

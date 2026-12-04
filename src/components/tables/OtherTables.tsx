@@ -3,6 +3,7 @@ import { teamSwatch } from '@/lib/club-colors';
 import { popularName } from '@/lib/team-names';
 import { cn } from '@/lib/utils';
 import { Crest } from '@/components/ds/Crest';
+import { CupEmblem } from '@/components/ds/League';
 
 const avgFmt = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
@@ -25,8 +26,8 @@ const row = 'text-center [&>*]:border-b [&>*]:border-line [&>*]:px-1.5 [&>*]:py-
 const cut = '[&>*]:border-b-2 [&>*]:border-b-ink';
 
 const CUP = {
-  LIBERTADORES: { label: 'Libertadores', bar: 'bg-ink' },
-  SUDAMERICANA: { label: 'Sudamericana', bar: 'bg-muted' },
+  LIBERTADORES: { label: 'Libertadores', bar: 'bg-[#b8913a]' },
+  SUDAMERICANA: { label: 'Sudamericana', bar: 'bg-[#9aa0a6]' },
   NONE: { label: '', bar: '' },
 } as const;
 
@@ -51,7 +52,7 @@ export function ReclassificationTable({ rows }: { rows: ReclassificationItem[] }
               <th className="hidden md:table-cell" scope="col" title="Perdidos">P</th>
               <th scope="col" title="Diferencia de gol">DG</th>
               <th scope="col" title="Puntos">Pts</th>
-              <th className="hidden pr-3 text-right sm:table-cell" scope="col">Copa</th>
+              <th className="pr-3 text-right" scope="col">Copa</th>
             </tr>
           </thead>
           <tbody>
@@ -71,15 +72,22 @@ export function ReclassificationTable({ rows }: { rows: ReclassificationItem[] }
                   <td className="hidden md:table-cell">{r.lost}</td>
                   <td>{sign(r.goalDifference)}</td>
                   <td className="font-display text-[18px] font-extrabold">{r.points}</td>
-                  <td className="hidden pr-3 text-right text-[13px] font-semibold sm:table-cell">{cup.label}</td>
+                  <td className="pr-3">
+                    {cup.label && (
+                      <span className="flex items-center justify-end gap-2 text-[13px] font-semibold">
+                        <span className="hidden sm:inline">{cup.label}</span>
+                        <CupEmblem cup={r.internationalCup} size={26} />
+                      </span>
+                    )}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
         <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line px-3 py-2.5 text-[12px] text-muted">
-          <span className="inline-flex items-center gap-2"><i className="h-3 w-1 bg-ink" aria-hidden /> Copa Libertadores</span>
-          <span className="inline-flex items-center gap-2"><i className="h-3 w-1 bg-muted" aria-hidden /> Copa Sudamericana</span>
+          <span className="inline-flex items-center gap-2"><CupEmblem cup="LIBERTADORES" size={20} /> Copa Libertadores</span>
+          <span className="inline-flex items-center gap-2"><CupEmblem cup="SUDAMERICANA" size={20} /> Copa Sudamericana</span>
         </p>
       </div>
     </div>
