@@ -51,6 +51,8 @@ interface TrapoProps {
   waving?: boolean;
   as?: ElementType;
   style?: CSSProperties;
+  /** Estampado CSS (background) del club: rayas, cuadros */
+  pattern?: string;
 }
 
 /** Bandera de tela del color del club: trama, pliegues, grano, costura y flecos. */
@@ -66,12 +68,15 @@ export function Trapo({
   waving = false,
   as: Tag = 'div',
   style,
+  pattern,
 }: TrapoProps) {
   return (
     <Tag
-      className={cn(s.trapo, hang && s.hang, interactive && s.interactive, waving && s.waving, className)}
-      style={{ ...clubVars(swatch), ...(hang ? { '--hang-mask': HANG_MASK } : null), ...style } as CSSProperties}
+      className={cn(s.trapo, hang && s.hang, interactive && s.interactive, waving && s.waving, pattern && s.patterned, className)}
+      style={{ ...clubVars(swatch), ...(hang ? { '--hang-mask': HANG_MASK } : null),
+        ...(pattern ? { '--pat-shadow': swatch.ink === '#ffffff' ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.6)' } : null), ...style } as CSSProperties}
     >
+      {pattern && <span className={s.pattern} style={{ background: pattern }} aria-hidden />}
       <span className={s.folds} aria-hidden />
       <span className={s.drop} aria-hidden />
       {hang && <span className={s.hem} aria-hidden />}

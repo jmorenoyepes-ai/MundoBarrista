@@ -15,6 +15,7 @@ function Shirt({ kit, uid, side, children }: { kit: Kit; uid: string; side: 'fro
   const clip = `${uid}-${side}-clip`;
   const bodyClip = `${uid}-${side}-body`;
   const shade = `${uid}-${side}-shade`;
+  const checks = `${uid}-${side}-checks`;
   return (
     <svg viewBox="0 0 200 210" aria-hidden>
       <defs>
@@ -32,6 +33,12 @@ function Shirt({ kit, uid, side, children }: { kit: Kit; uid: string; side: 'fro
           <stop offset=".78" stopColor="#000" stopOpacity=".06" />
           <stop offset="1" stopColor="#000" stopOpacity=".34" />
         </linearGradient>
+        {kit.checks && (
+          <pattern id={checks} width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill={kit.checks} />
+            <rect x="12" y="12" width="12" height="12" fill={kit.checks} />
+          </pattern>
+        )}
       </defs>
       <path d={SHIRT} fill={kit.sleeves} />
       <path d={BODY} fill={kit.body} />
@@ -40,6 +47,13 @@ function Shirt({ kit, uid, side, children }: { kit: Kit; uid: string; side: 'fro
           {[50, 82, 114, 146].map((x) => (
             <rect key={x} x={x} y="0" width="16" height="210" />
           ))}
+        </g>
+      )}
+      {kit.checks && <path d={BODY} fill={`url(#${checks})`} />}
+      {kit.band && (
+        <g clipPath={`url(#${bodyClip})`}>
+          <rect x="0" y="78" width="200" height="30" fill={kit.trim} />
+          <rect x="0" y="82" width="200" height="22" fill={kit.band} />
         </g>
       )}
       {/* Puños */}

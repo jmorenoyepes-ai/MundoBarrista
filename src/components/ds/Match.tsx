@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Match } from '@/types/football';
 import { matchSwatches } from '@/lib/club-colors';
 import { popularName } from '@/lib/team-names';
+import { trapoPattern } from '@/lib/kits';
 import { cn } from '@/lib/utils';
 import { Crest } from './Crest';
 import { LiveBadge } from './Brand';
@@ -53,12 +54,13 @@ export function Scoreboard({ match }: { match: Match }) {
         {[
           { team: match.homeTeam, swatch: sw.home, align: 'items-start text-left' },
           null,
-          { team: match.awayTeam, swatch: sw.away, align: 'items-end text-right' },
+          { team: match.awayTeam, swatch: sw.away, align: 'items-end text-right', alt: sw.awayAlt },
         ].map((side, i) =>
           side ? (
             <Trapo
               key={side.team.id}
               swatch={side.swatch}
+              pattern={'alt' in side && side.alt ? undefined : trapoPattern(side.team)}
               band
               hang
               interactive

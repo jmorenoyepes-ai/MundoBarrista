@@ -8,6 +8,7 @@ import {
 } from '@/mocks/betplay-data';
 import { teamSwatch } from '@/lib/club-colors';
 import { popularName } from '@/lib/team-names';
+import { trapoPattern } from '@/lib/kits';
 import { Logo, LiveBadge } from '@/components/ds/Brand';
 import { Crest } from '@/components/ds/Crest';
 import { MatchRow, Scoreboard } from '@/components/ds/Match';
@@ -94,6 +95,7 @@ export default function DisenoPage() {
               <Trapo
                 key={t.id}
                 swatch={teamSwatch(t)}
+                pattern={trapoPattern(t)}
                 band
                 hang
                 interactive

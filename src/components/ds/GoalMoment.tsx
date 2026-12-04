@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Team } from '@/types/football';
 import { teamSwatch } from '@/lib/club-colors';
 import { popularName } from '@/lib/team-names';
+import { trapoPattern } from '@/lib/kits';
 import { cn } from '@/lib/utils';
 import { Crest } from './Crest';
 import { Jersey } from './Jersey';
@@ -76,6 +77,7 @@ export function GoalMoment({ goal, onDone }: { goal: Goal | null; onDone: () => 
           <div className="relative z-10 drop-shadow-[0_10px_16px_rgba(0,0,0,0.35)]">
           <Trapo
             swatch={teamSwatch(goal.team)}
+            pattern={trapoPattern(goal.team)}
             waving={state === 'in'}
             hang
             band

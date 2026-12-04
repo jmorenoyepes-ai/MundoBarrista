@@ -51,7 +51,7 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 36343,
     altitude: 2640,
     founded: 1946,
-    primaryColor: '#003DA5',
+    primaryColor: '#0B3BB0',
     secondaryColor: '#FFFFFF',
   },
   {
@@ -63,7 +63,7 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 35405,
     altitude: 1018,
     founded: 1927,
-    primaryColor: '#C8102E',
+    primaryColor: '#B00000',
     secondaryColor: '#FFFFFF',
   },
   {
@@ -75,7 +75,7 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 52000,
     altitude: 965,
     founded: 1912,
-    primaryColor: '#006633',
+    primaryColor: '#15963A',
     secondaryColor: '#FFFFFF',
   },
   {
@@ -87,8 +87,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 49612,
     altitude: 18,
     founded: 1924,
-    primaryColor: '#C8102E',
-    secondaryColor: '#FFFFFF',
+    primaryColor: '#E30613',
+    secondaryColor: '#0B2A6F',
   },
   {
     name: 'Independiente Medellín',
@@ -99,8 +99,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 40943,
     altitude: 1495,
     founded: 1913,
-    primaryColor: '#C8102E',
-    secondaryColor: '#003DA5',
+    primaryColor: '#DE0C11',
+    secondaryColor: '#02376A',
   },
   {
     name: 'Independiente Santa Fe',
@@ -111,7 +111,7 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 36343,
     altitude: 2640,
     founded: 1941,
-    primaryColor: '#C8102E',
+    primaryColor: '#E3141B',
     secondaryColor: '#FFFFFF',
   },
   {
@@ -123,8 +123,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 32165,
     altitude: 1285,
     founded: 1954,
-    primaryColor: '#8B1A1A',
-    secondaryColor: '#FFD700',
+    primaryColor: '#981A26',
+    secondaryColor: '#E8C547',
   },
   {
     name: 'Once Caldas',
@@ -136,7 +136,7 @@ const teams: TeamSeed[] = [
     altitude: 2160,
     founded: 1961,
     primaryColor: '#FFFFFF',
-    secondaryColor: '#000000',
+    secondaryColor: '#151515',
   },
   {
     name: 'Deportivo Pasto',
@@ -147,8 +147,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 28800,
     altitude: 2559,
     founded: 1949,
-    primaryColor: '#003DA5',
-    secondaryColor: '#C8102E',
+    primaryColor: '#C71E26',
+    secondaryColor: '#FFD100',
   },
   {
     name: 'Internacional de Bogotá',
@@ -159,8 +159,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 10000,
     altitude: 2640,
     founded: 2025,
-    primaryColor: '#1E3A8A',
-    secondaryColor: '#FACC15',
+    primaryColor: '#FFFFFF',
+    secondaryColor: '#151515',
   },
   {
     name: 'Llaneros FC',
@@ -171,8 +171,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 15000,
     altitude: 467,
     founded: 2012,
-    primaryColor: '#1F2937',
-    secondaryColor: '#F59E0B',
+    primaryColor: '#FFFFFF',
+    secondaryColor: '#B8913A',
   },
   {
     name: 'Águilas Doradas',
@@ -183,8 +183,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 14000,
     altitude: 2125,
     founded: 2004,
-    primaryColor: '#FFD700',
-    secondaryColor: '#000000',
+    primaryColor: '#E2BE62',
+    secondaryColor: '#111111',
   },
   {
     name: 'Atlético Bucaramanga',
@@ -195,8 +195,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 25000,
     altitude: 959,
     founded: 1949,
-    primaryColor: '#FFD700',
-    secondaryColor: '#006633',
+    primaryColor: '#FFE600',
+    secondaryColor: '#0B6B3A',
   },
   {
     name: 'Boyacá Chicó',
@@ -207,8 +207,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 20000,
     altitude: 2782,
     founded: 2002,
-    primaryColor: '#006633',
-    secondaryColor: '#C8102E',
+    primaryColor: '#1D5FBF',
+    secondaryColor: '#121A33',
   },
   {
     name: 'Jaguares de Córdoba',
@@ -219,8 +219,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 20000,
     altitude: 18,
     founded: 2012,
-    primaryColor: '#006633',
-    secondaryColor: '#000000',
+    primaryColor: '#38B8F5',
+    secondaryColor: '#FFFFFF',
   },
   {
     name: 'Alianza FC',
@@ -231,8 +231,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 15000,
     altitude: 168,
     founded: 2004,
-    primaryColor: '#000000',
-    secondaryColor: '#FFD700',
+    primaryColor: '#12399B',
+    secondaryColor: '#FFFFFF',
   },
   {
     name: 'Deportivo Pereira',
@@ -243,8 +243,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 30297,
     altitude: 1411,
     founded: 1944,
-    primaryColor: '#C8102E',
-    secondaryColor: '#FFD700',
+    primaryColor: '#FFCD00',
+    secondaryColor: '#E50811',
   },
   {
     name: 'Cúcuta Deportivo',
@@ -255,7 +255,7 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 42000,
     altitude: 320,
     founded: 1924,
-    primaryColor: '#D90429',
+    primaryColor: '#E10A1B',
     secondaryColor: '#000000',
   },
   {
@@ -267,8 +267,8 @@ const teams: TeamSeed[] = [
     stadiumCapacity: 10000,
     altitude: 2640,
     founded: 2008,
-    primaryColor: '#8B0000',
-    secondaryColor: '#FFD700',
+    primaryColor: '#FFFFFF',
+    secondaryColor: '#2B2F5E',
   },
 ];
 

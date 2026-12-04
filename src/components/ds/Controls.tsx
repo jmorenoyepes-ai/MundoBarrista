@@ -16,7 +16,7 @@ export function Button({ variant = 'solid', className, ...props }: ButtonProps) 
       className={cn(
         'inline-flex min-h-11 items-center justify-center gap-2 px-5 font-display text-[18px] font-extrabold uppercase tracking-[0.02em]',
         'transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40',
-        variant === 'solid' && 'bg-ink text-paper [@media(hover:hover)]:hover:bg-ink/85',
+        variant === 'solid' && 'bg-ink text-paper [@media(hover:hover)]:hover:opacity-80',
         variant === 'outline' &&
           'border-2 border-ink text-ink [@media(hover:hover)]:hover:bg-ink [@media(hover:hover)]:hover:text-paper',
         variant === 'ghost' && 'text-ink underline-offset-4 [@media(hover:hover)]:hover:underline',

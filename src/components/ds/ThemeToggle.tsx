@@ -5,17 +5,26 @@ import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
 
+/** Aplica el tema y pinta la barra de estado del celular con el color del fondo. */
+function applyTheme(t: Theme) {
+  document.documentElement.dataset.theme = t;
+  const color = t === 'dark' ? '#121110' : '#efebe3';
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+}
+
 /** Interruptor claro/oscuro. Sin elección guardada, sigue al sistema (también si cambia). */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    setTheme((document.documentElement.dataset.theme as Theme) ?? 'light');
+    const current = (document.documentElement.dataset.theme as Theme) ?? 'light';
+    applyTheme(current); // el script inicial puede correr antes de que existan los meta theme-color
+    setTheme(current);
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
       if (localStorage.getItem('mb-theme')) return;
       const t: Theme = mq.matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
+      applyTheme(t);
       setTheme(t);
     };
     mq.addEventListener('change', onChange);
@@ -24,7 +33,7 @@ export function ThemeToggle() {
 
   const toggle = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
+    applyTheme(next);
     localStorage.setItem('mb-theme', next);
     setTheme(next);
   };
